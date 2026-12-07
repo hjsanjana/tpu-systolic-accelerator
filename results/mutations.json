@@ -1,0 +1,334 @@
+[
+ {
+  "id": "mul-unsigned",
+  "file": "pe.sv",
+  "bug": "MAC multiplies as unsigned",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "no-sign-extend",
+  "file": "pe.sv",
+  "bug": "16-bit product zero-extended into the 32-bit accumulator",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "skew",
+  "file": "mxu.sv",
+  "bug": "input skew delays every row by one cycle instead of r",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "deskew",
+  "file": "mxu.sv",
+  "bug": "output deskew taps the first delay stage",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "valid-early",
+  "file": "mxu.sv",
+  "bug": "result valid one cycle before the data",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "RTL assertion (tpu: accumulator tag 1 >= M)",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "acc-no-init",
+  "file": "tpu_top.sv",
+  "bug": "accumulators not re-initialised on the first K-tile",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "drain-short",
+  "file": "tpu_top.sv",
+  "bug": "array drain one cycle short: next weights load while the last row is in flight",
+  "expect": "RTL assertion",
+  "verdict": "KILLED",
+  "detected_by": "RTL assertion (tpu: accumulation during write-back)",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "round-truncate",
+  "file": "requant.sv",
+  "bug": "requantization truncates instead of rounding",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_reset_recovery"
+  ]
+ },
+ {
+  "id": "sat-bound",
+  "file": "requant.sv",
+  "bug": "int8 saturation lets 128 through (wraps to -128)",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_requant_rounding_and_saturation"
+  ]
+ },
+ {
+  "id": "no-4k-split",
+  "file": "axi_rd_dma.sv",
+  "bug": "read bursts may cross a 4 KB boundary",
+  "expect": "SVA",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_ar_4k",
+  "failing_tests": [
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "arvalid-in-reset",
+  "file": "axi_rd_dma.sv",
+  "bug": "ARVALID not forced low while reset is asserted",
+  "expect": "SVA",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_reset_valids",
+  "failing_tests": [
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "outstanding-plus-one",
+  "file": "axi_rd_dma.sv",
+  "bug": "one more read outstanding than the descriptor FIFO holds",
+  "expect": "SVA",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_rd_outstanding",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "b-stride",
+  "file": "axi_rd_dma.sv",
+  "bug": "B rows fetched with A's stride",
+  "expect": "golden model",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "wlast-early",
+  "file": "axi_wr_dma.sv",
+  "bug": "WLAST one beat early on int32 rows",
+  "expect": "SVA",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_wlast",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "wdata-unstable",
+  "file": "axi_wr_dma.sv",
+  "bug": "write data not held while WREADY is low",
+  "expect": "SVA",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_w_stable",
+  "failing_tests": [
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "wr-row-stride",
+  "file": "axi_wr_dma.sv",
+  "bug": "C rows written densely, ignoring LDC",
+  "expect": "golden model / stray-write check",
+  "verdict": "KILLED",
+  "detected_by": "golden model",
+  "failing_tests": [
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "rd-error-ignored",
+  "file": "tpu_top.sv",
+  "bug": "read SLVERR ignored: computes on bad data and writes C",
+  "expect": "status check",
+  "verdict": "KILLED",
+  "detected_by": "status check",
+  "failing_tests": [
+   "test_axi_error_responses"
+  ]
+ },
+ {
+  "id": "ldc-unchecked",
+  "file": "tpu_top.sv",
+  "bug": "misaligned LDC accepted",
+  "expect": "status check",
+  "verdict": "KILLED",
+  "detected_by": "SVA a_aw_burst",
+  "failing_tests": [
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "perf-not-cleared",
+  "file": "tpu_top.sv",
+  "bug": "beat counters accumulate across jobs",
+  "expect": "perf-counter check",
+  "verdict": "KILLED",
+  "detected_by": "perf-counter check",
+  "failing_tests": [
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_axi_error_responses",
+   "test_performance"
+  ]
+ },
+ {
+  "id": "busy-ignores-start",
+  "file": "tpu_top.sv",
+  "bug": "START ignored while ERROR is still set (software must clear it first)",
+  "expect": "status check",
+  "verdict": "KILLED",
+  "detected_by": "status check",
+  "failing_tests": [
+   "test_start_clears_status"
+  ]
+ }
+]

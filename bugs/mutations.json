@@ -1,0 +1,162 @@
+[
+ {
+  "id": "mul-unsigned",
+  "file": "pe.sv",
+  "find": "assign prod = a_in * w;",
+  "replace": "assign prod = 16'($unsigned(a_in) * $unsigned(w));",
+  "bug": "MAC multiplies as unsigned",
+  "expect": "golden model"
+ },
+ {
+  "id": "no-sign-extend",
+  "file": "pe.sv",
+  "find": "p_in + {{(ACC_W - 16){prod[15]}}, prod}",
+  "replace": "p_in + {{(ACC_W - 16){1'b0}}, prod}",
+  "bug": "16-bit product zero-extended into the 32-bit accumulator",
+  "expect": "golden model"
+ },
+ {
+  "id": "skew",
+  "file": "mxu.sv",
+  "find": "assign a_skew[r] = sr[r-1];",
+  "replace": "assign a_skew[r] = sr[0];",
+  "bug": "input skew delays every row by one cycle instead of r",
+  "expect": "golden model"
+ },
+ {
+  "id": "deskew",
+  "file": "mxu.sv",
+  "find": "assign out_vec[c*ACC_W +: ACC_W] = dr[D-1];",
+  "replace": "assign out_vec[c*ACC_W +: ACC_W] = dr[0];",
+  "bug": "output deskew taps the first delay stage",
+  "expect": "golden model"
+ },
+ {
+  "id": "valid-early",
+  "file": "mxu.sv",
+  "find": "assign out_valid = vpipe[L-1];",
+  "replace": "assign out_valid = vpipe[L-2];",
+  "bug": "result valid one cycle before the data",
+  "expect": "golden model"
+ },
+ {
+  "id": "acc-no-init",
+  "file": "tpu_top.sv",
+  "find": "(kt == 0) ? out_vec[i*32 +: 32] :",
+  "replace": "1'b0 ? out_vec[i*32 +: 32] :",
+  "bug": "accumulators not re-initialised on the first K-tile",
+  "expect": "golden model"
+ },
+ {
+  "id": "drain-short",
+  "file": "tpu_top.sv",
+  "find": "if (d_cnt == ($clog2(L))'(L - 1)) begin",
+  "replace": "if (d_cnt == ($clog2(L))'(L - 2)) begin",
+  "bug": "array drain one cycle short: next weights load while the last row is in flight",
+  "expect": "RTL assertion"
+ },
+ {
+  "id": "round-truncate",
+  "file": "requant.sv",
+  "find": "if (shift != 0) xr = xr + (33'sd1 <<< (shift - 5'd1));",
+  "replace": "",
+  "bug": "requantization truncates instead of rounding",
+  "expect": "golden model"
+ },
+ {
+  "id": "sat-bound",
+  "file": "requant.sv",
+  "find": "if (sh > 33'sd127)",
+  "replace": "if (sh > 33'sd128)",
+  "bug": "int8 saturation lets 128 through (wraps to -128)",
+  "expect": "golden model"
+ },
+ {
+  "id": "no-4k-split",
+  "file": "axi_rd_dma.sv",
+  "find": "assign chunk         = (bytes_left < 16'(to_boundary)) ? bytes_left : 16'(to_boundary);",
+  "replace": "assign chunk         = bytes_left;",
+  "bug": "read bursts may cross a 4 KB boundary",
+  "expect": "SVA"
+ },
+ {
+  "id": "arvalid-in-reset",
+  "file": "axi_rd_dma.sv",
+  "find": "assign arvalid = rst_n && arvalid_int;",
+  "replace": "assign arvalid = arvalid_int;",
+  "bug": "ARVALID not forced low while reset is asserted",
+  "expect": "SVA"
+ },
+ {
+  "id": "outstanding-plus-one",
+  "file": "axi_rd_dma.sv",
+  "find": "assign arvalid_int = gen_active && (count < (FA+1)'(MAX_OUT));",
+  "replace": "assign arvalid_int = gen_active && (count <= (FA+1)'(MAX_OUT));",
+  "bug": "one more read outstanding than the descriptor FIFO holds",
+  "expect": "SVA"
+ },
+ {
+  "id": "b-stride",
+  "file": "axi_rd_dma.sv",
+  "find": "row_addr <= row_addr + (gen_phase ? ldb : lda);",
+  "replace": "row_addr <= row_addr + lda;",
+  "bug": "B rows fetched with A's stride",
+  "expect": "golden model"
+ },
+ {
+  "id": "wlast-early",
+  "file": "axi_wr_dma.sv",
+  "find": "assign wlast   = (w_beat == last_beat);",
+  "replace": "assign wlast   = (w_beat == last_beat - 2'd1) || out_int8;",
+  "bug": "WLAST one beat early on int32 rows",
+  "expect": "SVA"
+ },
+ {
+  "id": "wdata-unstable",
+  "file": "axi_wr_dma.sv",
+  "find": "assign wdata   = out_int8 ? row8 : row32[32'(w_beat) * DW +: DW];",
+  "replace": "assign wdata   = !wready ? '0 : out_int8 ? row8 : row32[32'(w_beat) * DW +: DW];",
+  "bug": "write data not held while WREADY is low",
+  "expect": "SVA"
+ },
+ {
+  "id": "wr-row-stride",
+  "file": "axi_wr_dma.sv",
+  "find": "aw_addr <= aw_addr + ldc;",
+  "replace": "aw_addr <= aw_addr + ADDR_W'(4 * DIM);",
+  "bug": "C rows written densely, ignoring LDC",
+  "expect": "golden model / stray-write check"
+ },
+ {
+  "id": "rd-error-ignored",
+  "file": "tpu_top.sv",
+  "find": "if (rd_err) begin",
+  "replace": "if (1'b0) begin",
+  "bug": "read SLVERR ignored: computes on bad data and writes C",
+  "expect": "status check"
+ },
+ {
+  "id": "ldc-unchecked",
+  "file": "tpu_top.sv",
+  "find": " || ((ldc & (c_chunk - 1)) != 0);",
+  "replace": ";",
+  "bug": "misaligned LDC accepted",
+  "expect": "status check"
+ },
+ {
+  "id": "perf-not-cleared",
+  "file": "tpu_top.sv",
+  "find": "                    rd_beats <= '0; wr_beats <= '0;\n                    state <= S_CHECK;",
+  "replace": "                    state <= S_CHECK;",
+  "bug": "beat counters accumulate across jobs",
+  "expect": "perf-counter check"
+ },
+ {
+  "id": "busy-ignores-start",
+  "file": "tpu_top.sv",
+  "find": "assign start_req = apb_wr && addr_ok && paddr == 8'h00 && pwdata[0] && !busy;",
+  "replace": "assign start_req = apb_wr && addr_ok && paddr == 8'h00 && pwdata[0] && !busy && !st_err;",
+  "bug": "START ignored while ERROR is still set (software must clear it first)",
+  "expect": "status check"
+ }
+]

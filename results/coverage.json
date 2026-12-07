@@ -1,0 +1,61 @@
+{
+ "M": {
+  "1": 27,
+  "2-8": 86,
+  "9-32": 42,
+  "33-63": 9,
+  "64": 67
+ },
+ "K_tiles": {
+  "1": 29,
+  "2-4": 30,
+  "5 or more, K < 256": 56,
+  "K = 256": 116
+ },
+ "N_tiles": {
+  "1": 121,
+  "2-4": 58,
+  "5 or more": 52
+ },
+ "mode": {
+  "int32": 130,
+  "int32+relu": 15,
+  "int8": 50,
+  "int8+relu": 36
+ },
+ "shift": {
+  "0": 11,
+  "1-7": 38,
+  "8-15": 23,
+  "16-31": 14
+ },
+ "memory": {
+  "no backpressure": 3,
+  "backpressure": 15,
+  "latency 1-10": 3,
+  "latency 11-50": 3,
+  "latency >50": 3
+ },
+ "addressing": {
+  "read burst crosses 4 KB": 40,
+  "padded strides": 37,
+  "C guard bytes checked": 38
+ },
+ "errors": {
+  "bad dimensions": 6,
+  "misaligned": 5,
+  "read SLVERR": 1,
+  "write SLVERR": 1
+ },
+ "reset during": {
+  "idle": 9,
+  "load": 9,
+  "compute": 9,
+  "store": 9
+ },
+ "sequence": {
+  "back-to-back jobs": 3,
+  "job after error": 3,
+  "job after reset": 36
+ }
+}

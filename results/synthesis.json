@@ -1,0 +1,30 @@
+[
+ {
+  "design": "mxu {'DIM': 4}",
+  "note": "systolic array 4x4",
+  "cells": 10334,
+  "flops": 929,
+  "memories": 0
+ },
+ {
+  "design": "mxu {'DIM': 8}",
+  "note": "systolic array 8x8",
+  "cells": 43958,
+  "flops": 4041,
+  "memories": 0
+ },
+ {
+  "design": "mxu {'DIM': 16}",
+  "note": "systolic array 16x16",
+  "cells": 182391,
+  "flops": 16793,
+  "memories": 0
+ },
+ {
+  "design": "tpu_top {'DIM': 4, 'M_MAX': 16, 'K_MAX': 32, 'N_MAX': 16}",
+  "note": "whole accelerator, DIM=4, small buffers (buffers become flops; SRAM macros in a real flow)",
+  "cells": 43234,
+  "flops": 11986,
+  "memories": 0
+ }
+]

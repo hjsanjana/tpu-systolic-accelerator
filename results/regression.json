@@ -1,0 +1,45 @@
+{
+ "dim8": {
+  "passed": [
+   "test_csrs",
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_requant_rounding_and_saturation",
+   "test_axi_backpressure_and_latency",
+   "test_bad_configuration",
+   "test_axi_error_responses",
+   "test_reset_recovery",
+   "test_start_clears_status",
+   "test_performance"
+  ],
+  "failed": []
+ },
+ "dim4": {
+  "passed": [
+   "test_csrs",
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_axi_backpressure_and_latency",
+   "test_reset_recovery"
+  ],
+  "failed": []
+ },
+ "dim16": {
+  "passed": [
+   "test_csrs",
+   "test_identity_and_known_values",
+   "test_random_jobs",
+   "test_axi_backpressure_and_latency",
+   "test_reset_recovery"
+  ],
+  "failed": []
+ },
+ "perf": {
+  "passed": [
+   "test_performance (MAX_OUT_RD=1)",
+   "test_performance (MAX_OUT_RD=2)",
+   "test_performance (MAX_OUT_RD=4)"
+  ],
+  "failed": []
+ }
+}
